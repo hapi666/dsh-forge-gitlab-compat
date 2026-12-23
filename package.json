@@ -1,0 +1,58 @@
+{
+  "name": "dsh-forge-gitlab-compat",
+  "version": "0.1.0",
+  "description": "Self-managed GitLab (17.6+) compatible fork of @deepseek-ai/dsh-forge-gitlab for DeepSeek Harness, omitting GraphQL fields introduced in newer GitLab versions.",
+  "author": "hapi666",
+  "license": "MIT",
+  "type": "module",
+  "main": "./lib/index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hapi666/dsh-forge-gitlab-compat.git"
+  },
+  "homepage": "https://github.com/hapi666/dsh-forge-gitlab-compat#readme",
+  "bugs": {
+    "url": "https://github.com/hapi666/dsh-forge-gitlab-compat/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "gitlab",
+    "forge",
+    "merge-request"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.3.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "diff": "^9.0.0",
+    "execa": "^10.0.1",
+    "p-limit": "7.3.3",
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.1",
+    "@deepseek-ai/dsh-experimental-forge": ">=0.3.0-rc.1",
+    "@deepseek-ai/dsh-subprocess": ">=0.3.0-rc.1",
+    "@deepseek-ai/dsh-timeout": ">=0.3.0-rc.1",
+    "@deepseek-ai/dsh-util-values": ">=0.3.0-rc.1",
+    "@deepseek-ai/schemastery": "~3.20.1"
+  }
+}

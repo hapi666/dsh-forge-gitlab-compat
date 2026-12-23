@@ -1,0 +1,3 @@
+- insert:
+    - id: forge-gitlab-compat
+      name: dsh-forge-gitlab-compat
