@@ -26,11 +26,10 @@ This plugin omits those three fields from `MERGE_REQUEST_FRAGMENT` and supplies 
 
 1. Enable DSH's built-in **Change requests & worktrees** bundle (`@deepseek-ai/dsh-experimental-forge-bundle`).
 2. **Disable the built-in `GitLab` (`forge-gitlab`) row** inside **Change requests & worktrees** on the Plugins page (so it does not conflict with this provider on the same host).
-3. Install `glab` (`>= 1.122.0`) on the host and sign in to your GitLab instance:
+3. Configure your self-managed GitLab host on this plugin's **Plugins** detail page (under `hosts`, e.g. `gitlab.example.com`), and install `glab` (`>= 1.122.0`) on the host and sign in:
    ```sh
    glab auth login --hostname <your-gitlab-host>
    ```
-   With `glab >= 1.122.0`, this plugin automatically discovers all signed-in self-managed GitLab hosts.
 
 ## Install / 安装
 
@@ -39,13 +38,13 @@ This plugin omits those three fields from `MERGE_REQUEST_FRAGMENT` and supplies 
 Open **Plugins → Add plugin**, paste the release tarball URL below, click **Install**, then **Enable**:
 
 ```text
-https://github.com/hapi666/dsh-forge-gitlab-compat/releases/download/v0.1.0/dsh-forge-gitlab-compat-0.1.0.tgz
+https://github.com/hapi666/dsh-forge-gitlab-compat/releases/download/v0.1.1/dsh-forge-gitlab-compat-0.1.1.tgz
 ```
 
 ### CLI (`dsh web`)
 
 ```sh
-dsh plugin --profile web add https://github.com/hapi666/dsh-forge-gitlab-compat/releases/download/v0.1.0/dsh-forge-gitlab-compat-0.1.0.tgz
+dsh plugin --profile web add https://github.com/hapi666/dsh-forge-gitlab-compat/releases/download/v0.1.1/dsh-forge-gitlab-compat-0.1.1.tgz
 ```
 
 ## Attribution & License

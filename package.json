@@ -1,6 +1,6 @@
 {
   "name": "dsh-forge-gitlab-compat",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Self-managed GitLab (17.6+) compatible fork of @deepseek-ai/dsh-forge-gitlab for DeepSeek Harness, omitting GraphQL fields introduced in newer GitLab versions.",
   "author": "hapi666",
   "license": "MIT",
