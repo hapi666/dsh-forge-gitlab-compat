@@ -22,6 +22,19 @@ Field 'resolvedDiscussionsCount' doesn't exist on type 'MergeRequest'
 
 This plugin omits those three fields from `MERGE_REQUEST_FRAGMENT` and supplies safe schema defaults (`squashReadOnly: false`, discussion counts `null`), allowing the native **Code review** page and **Change requests** panel (CI checks, mergeability, diffs, comments, reviews) to work seamlessly on self-managed GitLab `17.6+`.
 
+## Features / 新增功能
+
+### Private Project Upload Image Preview / 私有项目上传图片直接展示 (`v0.1.2+`)
+
+On private GitLab projects, Markdown image links uploaded via GitLab (`/uploads/<secret>/<filename>`) require an authenticated GitLab session and cannot be loaded directly inside DSH Desktop (`dsh-app://app`) or Web GUI, causing images in MR descriptions and review comments to fall back to italic alt text.
+
+在私有 GitLab 项目中，MR 描述和评审评论里通过 GitLab 上传的图片（`/uploads/<secret>/<filename>`）依赖浏览器登录态，在 DSH 客户端和 Web GUI 里直接加载会 404 并退化为斜体 alt 文字。
+
+- Starts a lightweight loopback-only HTTP proxy (`127.0.0.1` ephemeral port) inside the plugin, automatically shut down when the plugin unloads.
+- Rewrites `/uploads/<secret>/<filename>` in MR descriptions and comments to the local proxy URL and fetches image bytes via `glab api projects/:id/uploads/:secret/:filename` using your existing `glab` credentials.
+- Secured with a per-mount random 24-byte capability token (`timingSafeEqual`), strict GitLab host allowlist, path validation, `Cross-Origin-Resource-Policy: cross-origin`, SVG sandbox CSP, and a 5-minute in-memory LRU cache (up to 32 images). Zero extra configuration required.
+- 通过插件内独立的本地环回代理（`127.0.0.1` 随机端口，随插件卸载自动关闭）复用 `glab` 凭据拉取原图并补齐 `Content-Type`，零额外配置即可在 DSH Desktop 和 Web GUI 中直接渲染私有项目截图。
+
 ## Prerequisites / 前置条件
 
 1. Enable DSH's built-in **Change requests & worktrees** bundle (`@deepseek-ai/dsh-experimental-forge-bundle`).
@@ -38,13 +51,13 @@ This plugin omits those three fields from `MERGE_REQUEST_FRAGMENT` and supplies 
 Open **Plugins → Add plugin**, paste the release tarball URL below, click **Install**, then **Enable**:
 
 ```text
-https://github.com/hapi666/dsh-forge-gitlab-compat/releases/download/v0.1.1/dsh-forge-gitlab-compat-0.1.1.tgz
+https://github.com/hapi666/dsh-forge-gitlab-compat/releases/download/v0.1.2/dsh-forge-gitlab-compat-0.1.2.tgz
 ```
 
 ### CLI (`dsh web`)
 
 ```sh
-dsh plugin --profile web add https://github.com/hapi666/dsh-forge-gitlab-compat/releases/download/v0.1.1/dsh-forge-gitlab-compat-0.1.1.tgz
+dsh plugin --profile web add https://github.com/hapi666/dsh-forge-gitlab-compat/releases/download/v0.1.2/dsh-forge-gitlab-compat-0.1.2.tgz
 ```
 
 ## Attribution & License
