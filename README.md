@@ -6,7 +6,7 @@ A self-managed GitLab (`17.6+`) compatible fork of `@deepseek-ai/dsh-forge-gitla
 
 ## Why / 为什么需要它
 
-The built-in `@deepseek-ai/dsh-forge-gitlab` (DSH `0.3.0-rc.4`) queries three GraphQL `MergeRequest` fields that do not exist on older self-managed GitLab instances (e.g. GitLab CE `17.6.5`):
+The built-in `@deepseek-ai/dsh-forge-gitlab` (DSH `0.4.0-rc.1`) queries three GraphQL `MergeRequest` fields that do not exist on older self-managed GitLab instances (e.g. GitLab CE `17.6.5`):
 
 - `squashReadOnly`
 - `resolvableDiscussionsCount`
@@ -51,13 +51,13 @@ On private GitLab projects, Markdown image links uploaded via GitLab (`/uploads/
 Open **Plugins → Add plugin**, paste the release tarball URL below, click **Install**, then **Enable**:
 
 ```text
-https://github.com/hapi666/dsh-forge-gitlab-compat/releases/download/v0.1.2/dsh-forge-gitlab-compat-0.1.2.tgz
+https://github.com/hapi666/dsh-forge-gitlab-compat/releases/download/v0.2.0/dsh-forge-gitlab-compat-0.2.0.tgz
 ```
 
 ### CLI (`dsh web`)
 
 ```sh
-dsh plugin --profile web add https://github.com/hapi666/dsh-forge-gitlab-compat/releases/download/v0.1.2/dsh-forge-gitlab-compat-0.1.2.tgz
+dsh plugin --profile web add https://github.com/hapi666/dsh-forge-gitlab-compat/releases/download/v0.2.0/dsh-forge-gitlab-compat-0.2.0.tgz
 ```
 
 ## Attribution & License
